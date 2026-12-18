@@ -22,6 +22,36 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Switch de tema claro/oscuro (el valor inicial lo fija el script del <head>)
+const themeToggle = document.querySelector('.theme-toggle');
+
+if (themeToggle) {
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const syncToggle = () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        themeToggle.setAttribute('aria-checked', isLight ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    };
+
+    themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+
+        if (!reduceMotion) {
+            root.classList.add('theme-transition');
+            window.setTimeout(() => root.classList.remove('theme-transition'), 350);
+        }
+
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) { }
+        syncToggle();
+        window.dispatchEvent(new Event('themechange'));
+    });
+
+    syncToggle();
+}
+
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
 

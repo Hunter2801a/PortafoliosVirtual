@@ -8,7 +8,18 @@
         let cursorParticles = [];
         let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
         const backgroundCount = 78;
-        const gold = { r: 255, g: 196, b: 48 };
+        // Color y opacidad de las partículas salen de las variables CSS del tema activo
+        const gold = { r: 20, g: 184, b: 166 };
+        const readTheme = () => {
+            const styles = getComputedStyle(document.documentElement);
+            const rgb = styles.getPropertyValue('--particle-rgb').split(',').map((n) => parseInt(n, 10));
+            if (rgb.length === 3 && rgb.every((n) => !Number.isNaN(n))) {
+                [gold.r, gold.g, gold.b] = rgb;
+            }
+            canvas.style.opacity = '';
+        };
+        readTheme();
+        window.addEventListener('themechange', readTheme);
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -120,7 +131,11 @@
         });
 
         gsap.timeline({ defaults: { ease: 'power3.out' } })
-            .to('#particles-bg', { autoAlpha: 0.78, duration: 0.6 }, 0)
+            .fromTo('#particles-bg', { autoAlpha: 0 }, {
+                autoAlpha: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--particle-opacity')) || 0.78,
+                duration: 0.6,
+                clearProps: 'opacity,visibility'
+            }, 0)
             .to('#inicio .scroll-animate', {
                 autoAlpha: 1,
                 y: 0,

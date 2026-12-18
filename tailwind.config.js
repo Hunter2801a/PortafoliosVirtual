@@ -6,13 +6,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: "#ffc430",
-        "gold-light": "#ffe29a",
-        rose: "#fa7188",
-        dark: "#050506",
-        panel: "#101014",
-        ink: "#f7f3e8",
-        muted: "#aaa395",
+        gold: "#14b8a6",
+        "gold-light": "#5eead4",
+        rose: "#d97742",
+        dark: "#0b0f13",
+        panel: "#151b22",
+        ink: "#e8ecef",
+        muted: "#8b95a1",
       },
       keyframes: {
         slideInUp: {
@@ -24,8 +24,8 @@ export default {
           "100%": { opacity: "1" },
         },
         pulseGold: {
-          "0%, 100%": { color: "#ffc430" },
-          "50%": { color: "#ffb700" },
+          "0%, 100%": { color: "#14b8a6" },
+          "50%": { color: "#2dd4bf" },
         },
         cardHover: {
           "0%": { transform: "translateY(0) scale(1)" },
