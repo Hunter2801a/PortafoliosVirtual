@@ -60,12 +60,28 @@ if (navToggle && navMenu) {
         navMenu.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('nav-open');
+        setToggleLabel(false);
     };
+
+    const setToggleLabel = (isOpen) => {
+        const label = navToggle.querySelector('.sr-only');
+        if (label) {
+            label.textContent = isOpen ? 'Cerrar menú' : 'Abrir menú';
+        }
+    };
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navMenu.classList.contains('is-open')) {
+            closeMenu();
+            navToggle.focus();
+        }
+    });
 
     navToggle.addEventListener('click', () => {
         const isOpen = navMenu.classList.toggle('is-open');
         navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         document.body.classList.toggle('nav-open', isOpen);
+        setToggleLabel(isOpen);
     });
 
     navMenu.querySelectorAll('a').forEach(link => {
@@ -87,6 +103,33 @@ if (navToggle && navMenu) {
     window.addEventListener('resize', () => {
         if (window.innerWidth > 768) {
             closeMenu();
+        }
+    });
+}
+
+// Marca en el menú la sección que se está viendo
+const sectionLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+
+if (sectionLinks.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+            sectionLinks.forEach((link) => {
+                if (link.getAttribute('href') === `#${entry.target.id}`) {
+                    link.setAttribute('aria-current', 'true');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sectionLinks.forEach((link) => {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (section) {
+            sectionObserver.observe(section);
         }
     });
 }

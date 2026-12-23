@@ -53,7 +53,10 @@
 
 <body class="bg-black text-white">
 
-    <!-- Fondo de partículas doradas -->
+    <!-- Paisaje animado: lago y sakura (js/scene.js) -->
+    <canvas id="sakura-scene" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+    <!-- Fondo de partículas -->
     <canvas id="particles-bg" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
 
 
@@ -483,6 +486,7 @@
     <!-- Motion -->
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="js/scene.js"></script>
     <script defer src="js/animations.js"></script>
 
     <!-- JS -->
